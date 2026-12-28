@@ -1,33 +1,29 @@
 ---
 import { site } from "../data/site";
-import { zones } from "../data/zones";
 ---
 
 <footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-inner">
-      <div>
-        <strong>{site.brand}</strong>
-        <p class="muted small">{site.area} · {site.phoneDisplay} · {site.email}</p>
-      </div>
-      <div class="footer-links">
-        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="/sobre-mi/">Sobre mí</a>
-        <a href="/contacto/">Contacto</a>
-      </div>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <strong>{site.brand}</strong>
+      <p>{site.area}</p>
+      <p>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <p>
+        <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
+      </p>
     </div>
-    <div class="footer-links">
-      <a href="/diseno-web-madrid/">Madrid</a>
-      {zones.filter((zone) => zone.slug !== "diseno-web-madrid").map((zone) => (
-        <a href={`/${zone.slug}/`}>{zone.name}</a>
-      ))}
-    </div>
-    <div class="footer-links">
+    <nav class="footer-nav" aria-label="Pie de página">
+      <a href="/sobre-mi/">Sobre mí</a>
+      <a href="/contacto/">Contacto</a>
+      <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <nav class="footer-legal" aria-label="Información legal">
       <a href="/aviso-legal/">Aviso legal</a>
       <a href="/privacidad/">Privacidad</a>
       <a href="/cookies/">Cookies</a>
-      <a href={site.web}>{site.web.replace("https://", "")}</a>
-    </div>
+    </nav>
   </div>
 </footer>
