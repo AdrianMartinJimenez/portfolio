@@ -78,6 +78,7 @@ a {
 .brand {
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
   text-decoration: none;
   color: var(--ink);
 }
@@ -92,11 +93,89 @@ a {
   font-size: 0.82rem;
 }
 
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.nav-drawer {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.site-header:not(.is-compact) .nav-drawer > .nav {
+  display: flex;
+}
+
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.nav-toggle-icon,
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 99px;
+}
+
+.nav-toggle-icon {
+  position: relative;
+}
+
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle-icon::before {
+  top: -6px;
+}
+
+.nav-toggle-icon::after {
+  top: 6px;
+}
+
+.nav-drawer[open] .nav-toggle-icon {
+  background: transparent;
+}
+
+.nav-drawer[open] .nav-toggle-icon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.nav-drawer[open] .nav-toggle-icon::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
 .nav {
   display: flex;
   gap: 16px;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 
 .nav a {
@@ -104,6 +183,69 @@ a {
   text-decoration: none;
   font-weight: 650;
   font-size: 0.95rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.header-cta {
+  flex-shrink: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-header.is-compact .brand {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.site-header.is-compact .nav-toggle {
+  display: inline-flex;
+}
+
+.site-header.is-compact .header-nav {
+  gap: 8px;
+}
+
+.site-header.is-compact .header-cta {
+  padding: 10px 14px;
+}
+
+.site-header.is-compact .nav-drawer:not([open]) .nav {
+  display: none;
+}
+
+.site-header.is-compact .nav-drawer[open] .nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 8px 16px 16px;
+  background: color-mix(in srgb, var(--bg) 96%, white);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header.is-compact .nav a {
+  padding: 12px 4px;
+}
+
+.header-cta,
+.header-cta:hover,
+.header-cta[aria-current="page"] {
+  color: white;
 }
 
 .nav a:hover,
@@ -524,12 +666,6 @@ textarea {
     max-width: none;
   }
 
-  .header-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 12px 0;
-  }
-
   .site-footer {
     padding: 32px 0 40px;
   }
@@ -550,5 +686,68 @@ textarea {
     text-align: left;
     padding-top: 8px;
     border-top: 1px solid var(--line);
+  }
+}
+
+.site-header.is-compact .brand span {
+  display: none;
+}
+
+.site-header.is-compact .brand strong {
+  font-size: 1rem;
+}
+
+@media (min-width: 861px) {
+  html:not(.nav-ready) .site-header .nav-drawer > .nav {
+    display: flex;
+  }
+}
+
+@media (max-width: 860px) {
+  html:not(.nav-ready) .site-header .brand {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  html:not(.nav-ready) .site-header .brand span {
+    display: none;
+  }
+
+  html:not(.nav-ready) .site-header .brand strong {
+    font-size: 1rem;
+  }
+
+  html:not(.nav-ready) .site-header .nav-toggle {
+    display: inline-flex;
+  }
+
+  html:not(.nav-ready) .site-header .header-nav {
+    gap: 8px;
+  }
+
+  html:not(.nav-ready) .site-header .header-cta {
+    padding: 10px 14px;
+  }
+
+  html:not(.nav-ready) .site-header .nav-drawer:not([open]) .nav {
+    display: none;
+  }
+
+  html:not(.nav-ready) .site-header .nav-drawer[open] .nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 16px 16px;
+    background: color-mix(in srgb, var(--bg) 96%, white);
+    border-bottom: 1px solid var(--line);
+  }
+
+  html:not(.nav-ready) .site-header .nav a {
+    padding: 12px 4px;
   }
 }

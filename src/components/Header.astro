@@ -11,23 +11,99 @@ const links = [
 ];
 ---
 
-<header class="site-header">
+<header class="site-header" data-nav-root>
   <div class="wrap header-inner">
     <a class="brand" href="/">
       <strong>{site.name}</strong>
       <span>{site.tagline}</span>
     </a>
-    <nav class="nav" aria-label="Principal">
-      {
-        links.map((link) => (
-          <a href={link.href} aria-current={path === link.href ? "page" : undefined}>
-            {link.label}
-          </a>
-        ))
-      }
-      <a class="btn btn-primary" href="/contacto/" aria-current={path === "/contacto/" ? "page" : undefined}>
+    <div class="header-nav">
+      <details class="nav-drawer" data-nav-drawer>
+        <summary class="nav-toggle" aria-controls="menu-principal">
+          <span class="sr-only" data-nav-toggle-label>Abrir menú</span>
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </summary>
+        <nav class="nav" id="menu-principal" aria-label="Principal">
+          {
+            links.map((link) => (
+              <a href={link.href} aria-current={path === link.href ? "page" : undefined}>
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+      </details>
+      <a class="btn btn-primary header-cta" href="/contacto/" aria-current={path === "/contacto/" ? "page" : undefined}>
         Contactar
       </a>
-    </nav>
+    </div>
   </div>
 </header>
+
+<script>
+  const header = document.querySelector("[data-nav-root]");
+  const drawer = document.querySelector("[data-nav-drawer]");
+  const toggleLabel = document.querySelector("[data-nav-toggle-label]");
+  const inner = header?.querySelector(".header-inner");
+
+  function setOpen(open) {
+    if (!(drawer instanceof HTMLDetailsElement)) return;
+    drawer.open = open;
+    if (toggleLabel) toggleLabel.textContent = open ? "Cerrar menú" : "Abrir menú";
+  }
+
+  function menuFits() {
+    if (!(header instanceof HTMLElement) || !(inner instanceof HTMLElement)) return true;
+    const wasOpen = drawer instanceof HTMLDetailsElement ? drawer.open : false;
+    header.classList.remove("is-compact");
+    setOpen(true);
+    const fits = inner.scrollWidth <= inner.clientWidth + 1;
+    if (!fits) setOpen(wasOpen);
+    return fits;
+  }
+
+  let syncing = false;
+
+  function syncNav() {
+    if (!(header instanceof HTMLElement) || syncing) return;
+    syncing = true;
+    const wasCompact = header.classList.contains("is-compact");
+    const compact = !menuFits();
+    header.classList.toggle("is-compact", compact);
+    header.classList.add("is-ready");
+    document.documentElement.classList.add("nav-ready");
+    if (!compact) setOpen(true);
+    else if (!wasCompact) setOpen(false);
+    syncing = false;
+  }
+
+  if (drawer instanceof HTMLDetailsElement) {
+    drawer.addEventListener("toggle", () => {
+      if (toggleLabel) toggleLabel.textContent = drawer.open ? "Cerrar menú" : "Abrir menú";
+    });
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (header instanceof HTMLElement && header.classList.contains("is-compact")) setOpen(false);
+      });
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && drawer instanceof HTMLDetailsElement && drawer.open) {
+      setOpen(false);
+      drawer.querySelector("summary")?.focus();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!(drawer instanceof HTMLDetailsElement) || !drawer.open) return;
+    if (event.target instanceof Node && !drawer.contains(event.target)) setOpen(false);
+  });
+
+  syncNav();
+  window.addEventListener("resize", syncNav);
+  if (inner instanceof HTMLElement && "ResizeObserver" in window) {
+    new ResizeObserver(syncNav).observe(inner);
+  }
+  document.fonts?.ready.then(syncNav);
+</script>
