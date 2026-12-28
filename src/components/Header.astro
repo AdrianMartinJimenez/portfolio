@@ -1,5 +1,5 @@
 ---
-import { site, waLink } from "../data/site";
+import { site } from "../data/site";
 
 const path = Astro.url.pathname;
 const links = [
@@ -26,9 +26,7 @@ const links = [
           </a>
         ))
       }
-      <a class="btn btn-primary" href={waLink("Hola Adrián, quiero información sobre una web o mantenimiento.")}>
-        WhatsApp
-      </a>
+      <a class="btn btn-primary" href="/contacto/">Contactar</a>
     </nav>
   </div>
 </header>

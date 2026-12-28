@@ -4,7 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import AnalyzerForm from "../components/AnalyzerForm.astro";
 import { zones } from "../data/zones";
-import { waLink } from "../data/site";
+import { mailLink } from "../data/site";
 
 export function getStaticPaths() {
   return zones.map((zone) => ({
@@ -29,7 +29,7 @@ const { zone } = Astro.props;
         </ul>
         <p class="muted">También trabajo con negocios de {zone.nearby.join(", ")}.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href={waLink(`Hola Adrián, tengo un negocio en ${zone.name} y quiero una web o mantenimiento.`)}>
+          <a class="btn btn-primary" href={mailLink(`Presupuesto para un negocio en ${zone.name}`)}>
             Pedir presupuesto
           </a>
           <a class="btn btn-ghost" href="/calculadora/">Calcular precio</a>

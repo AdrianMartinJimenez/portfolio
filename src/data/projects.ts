@@ -24,7 +24,7 @@ export const projects = [
       "Web de un club de kendo en Fuenlabrada, con horarios, WhatsApp, mapa y páginas legales.",
     href: "https://clubbokken.es/",
     place: "clubbokken.es",
-    image: "",
+    image: "/proyectos/clubbokken.jpg",
   },
   {
     title: "SoldaIg",
@@ -42,7 +42,7 @@ export const projects = [
       "Web de un despacho de abogados con áreas de práctica, equipo y artículos. Proyecto de demostración.",
     href: "https://bufeteabogados.up.railway.app/",
     place: "Demo publicada",
-    image: "",
+    image: "/proyectos/martinez-asociados.jpg",
   },
   {
     title: "GestorGastos",
@@ -51,7 +51,7 @@ export const projects = [
       "Plataforma para controlar gastos, ingresos y ahorro, con paneles compartidos e informes exportables.",
     href: "https://gestorgastos.up.railway.app/",
     place: "gestorgastos.up.railway.app",
-    image: "",
+    image: "/proyectos/gestorgastos.jpg",
   },
   {
     title: "UGFAS",
@@ -60,7 +60,7 @@ export const projects = [
       "Web de gestión para cursos, clubes, licencias, territorio, personas y comunicación, en cuatro idiomas.",
     href: "https://ugfas-production.up.railway.app/presentacion/index.html",
     place: "Presentación pública",
-    image: "",
+    image: "/proyectos/ugfas.jpg",
   },
   {
     title: "Cinta",
@@ -69,7 +69,7 @@ export const projects = [
       "Transcripción de vídeos de YouTube: usa subtítulos si existen y, si no, transcribe el audio con Whisper.",
     href: "https://yt-transcriptor-production-1daf.up.railway.app/",
     place: "Herramienta publicada",
-    image: "",
+    image: "/proyectos/cinta.jpg",
   },
   {
     title: "Claims API",

@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { formatEuro, prices, waLink } from "../data/site";
+import { formatEuro, mailLink, prices } from "../data/site";
 ---
 
 <Layout
@@ -48,7 +48,7 @@ import { formatEuro, prices, waLink } from "../data/site";
         <p class="muted">Precios sin IVA. Dominio y hosting se pueden contratar a tu nombre.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="/calculadora/">Calcular mi caso</a>
-          <a class="btn btn-ghost" href={waLink("Hola Adrián, quiero presupuesto para una web.")}>Pedir presupuesto</a>
+          <a class="btn btn-ghost" href={mailLink("Presupuesto para una web")}>Pedir presupuesto</a>
         </div>
       </div>
     </div>

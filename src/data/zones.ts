@@ -14,7 +14,7 @@ export const zones: Zone[] = [
     name: "Madrid",
     title: "Diseño de páginas web en Madrid",
     description:
-      "Diseño web y mantenimiento para negocios de Madrid. Web rápida en el móvil, WhatsApp directo y revisiones periódicas.",
+      "Diseño web y mantenimiento para negocios de Madrid. Web rápida en el móvil, contacto por Gmail o LinkedIn y revisiones periódicas.",
     intro:
       "Si tienes un negocio en Madrid y quieres que te pidan cita, presupuesto o una visita, la web tiene que cargar rápido, verse bien en el móvil y dejar claro cómo contactarte. Trabajo de forma directa, sin intermediarios.",
     points: [
@@ -35,7 +35,7 @@ export const zones: Zone[] = [
     points: [
       "Webs para talleres, comercios, hostelería y servicios del municipio.",
       "Cobertura de Cobo Calleja, Loranca, El Naranjo y el centro.",
-      "Puedes pedir presupuesto por WhatsApp y lo vemos juntos.",
+      "Puedes pedir presupuesto por Gmail o LinkedIn y lo vemos juntos.",
     ],
     nearby: ["Humanes", "Parla", "Leganés", "Getafe", "Móstoles"],
   },
@@ -74,7 +74,7 @@ export const zones: Zone[] = [
     name: "Móstoles",
     title: "Diseño de páginas web en Móstoles",
     description:
-      "Diseño de páginas web en Móstoles para pymes y autónomos. Publicación, contacto por WhatsApp y mantenimiento.",
+      "Diseño de páginas web en Móstoles para pymes y autónomos. Publicación, contacto por Gmail o LinkedIn y mantenimiento.",
     intro:
       "Si en Móstoles te encuentran por Google o por recomendación, la web tiene que confirmar que eres de fiar: servicios, zona, horario y una forma rápida de escribirte.",
     points: [

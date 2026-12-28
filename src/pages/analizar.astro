@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import AnalyzerForm from "../components/AnalyzerForm.astro";
-import { waLink } from "../data/site";
+import { mailLink, site } from "../data/site";
 ---
 
 <Layout
@@ -24,7 +24,8 @@ import { waLink } from "../data/site";
       <section id="resultado" class="panel hidden" aria-live="polite"></section>
       <p class="muted small" style="margin-top:18px">
         El resultado es orientativo. No sustituye una auditoría completa. Si quieres que lo revise yo,
-        <a href={waLink("Hola Adrián, he analizado mi web y quiero que la revises.")}>escríbeme por WhatsApp</a>.
+        <a href={mailLink("Revisión de mi web")}>escríbeme por Gmail</a> o por
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>.
       </p>
     </div>
   </main>
@@ -74,7 +75,9 @@ import { waLink } from "../data/site";
       )
       .join("");
 
-    const wa = `https://wa.me/34665949443?text=${encodeURIComponent(
+    const mail = `mailto:${encodeURIComponent("adrian.martin.jimenez@gmail.com")}?subject=${encodeURIComponent(
+      `Revisión de ${data.hostname}`,
+    )}&body=${encodeURIComponent(
       `Hola Adrián, he analizado ${data.hostname} y ha sacado ${data.score}/100. Quiero que me digas cómo dejarla bien.`,
     )}`;
 
@@ -86,7 +89,7 @@ import { waLink } from "../data/site";
       <p class="muted small">${data.finalUrl}</p>
       <p>${fails.length === 1 ? "1 punto a mejorar." : fails.length ? `${fails.length} puntos a mejorar.` : "No hay fallos graves en esta revisión."}</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="${wa}">Quiero que lo arregles</a>
+        <a class="btn btn-primary" href="${mail}">Quiero que lo arregles</a>
         <a class="btn btn-ghost" href="/mantenimiento-web/">Ver mantenimiento</a>
       </div>
       <div class="findings">${items}</div>

@@ -7,7 +7,7 @@ import { prices } from "../data/site";
 
 <Layout
   title="Calculadora: cuánto cuesta una página web | Adrián Martín"
-  description="Calcula un precio orientativo de tu página web y del mantenimiento. Presupuesto cerrado por WhatsApp."
+  description="Calcula un precio orientativo de tu página web y del mantenimiento. Presupuesto cerrado por Gmail."
   path="/calculadora/"
 >
   <Header />
@@ -57,7 +57,7 @@ import { prices } from "../data/site";
           Precios de partida: landing desde {prices.landingFrom} €, web de negocio desde {prices.corporateFrom} €,
           tienda desde {prices.shopFrom} €. Sin IVA.
         </p>
-        <a class="btn btn-primary" id="wa" href="/contacto/">Pedir presupuesto cerrado</a>
+        <a class="btn btn-primary" id="mail" href="/contacto/">Pedir presupuesto cerrado</a>
       </aside>
     </div>
   </main>
@@ -80,7 +80,7 @@ import { prices } from "../data/site";
   const reservas = document.getElementById("reservas") as HTMLInputElement;
   const rango = document.getElementById("rango");
   const mensual = document.getElementById("mensual");
-  const wa = document.getElementById("wa") as HTMLAnchorElement;
+  const mail = document.getElementById("mail") as HTMLAnchorElement;
 
   function money(value: number) {
     return new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(
@@ -115,7 +115,9 @@ import { prices } from "../data/site";
     }
 
     const text = `Hola Adrián, he usado la calculadora: ${tipo.options[tipo.selectedIndex].text}, ${secciones.value} secciones. Estimación ${money(min)} – ${money(max)}. Quiero presupuesto cerrado.`;
-    if (wa) wa.href = `https://wa.me/34665949443?text=${encodeURIComponent(text)}`;
+    if (mail) {
+      mail.href = `mailto:adrian.martin.jimenez@gmail.com?subject=${encodeURIComponent("Presupuesto cerrado")}&body=${encodeURIComponent(text)}`;
+    }
   }
 
   ["change", "input"].forEach((eventName) => {

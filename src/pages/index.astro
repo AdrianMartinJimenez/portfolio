@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import AnalyzerForm from "../components/AnalyzerForm.astro";
-import { formatEuro, prices, site, waLink, yearsInInsurance } from "../data/site";
+import { formatEuro, prices, mailLink, site, yearsInInsurance } from "../data/site";
 import { about } from "../data/profile";
 import { projects } from "../data/projects";
 
@@ -29,7 +29,8 @@ const years = yearsInInsurance();
           <div class="cta-row" style="margin-top:22px">
             <a class="btn btn-ghost" href="/calculadora/">Calcular precio de una web</a>
             <a class="btn btn-ghost" href="/sobre-mi/">Sobre mí</a>
-            <a class="btn btn-ghost" href={waLink("Hola Adrián, quiero una web o mantenimiento.")}>Hablar por WhatsApp</a>
+            <a class="btn btn-ghost" href={mailLink("Consulta web o mantenimiento")}>Escribir por Gmail</a>
+            <a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
         <AnalyzerForm />

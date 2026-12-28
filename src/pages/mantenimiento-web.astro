@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { formatEuro, prices, waLink } from "../data/site";
+import { formatEuro, mailLink, prices } from "../data/site";
 ---
 
 <Layout
@@ -27,7 +27,7 @@ import { formatEuro, prices, waLink } from "../data/site";
             <li>Copias de seguridad</li>
             <li>Revisión de HTTPS y caducidad SSL</li>
             <li>Actualizaciones técnicas</li>
-            <li>Soporte por WhatsApp</li>
+            <li>Soporte por Gmail</li>
           </ul>
         </article>
         <article class="card">
@@ -47,7 +47,7 @@ import { formatEuro, prices, waLink } from "../data/site";
         </article>
       </div>
       <p class="muted">Precios sin IVA y sin permanencia.</p>
-      <a class="btn btn-ghost" href={waLink("Hola Adrián, quiero mantenimiento para mi web.")}>Pedir mantenimiento</a>
+      <a class="btn btn-ghost" href={mailLink("Mantenimiento para mi web")}>Pedir mantenimiento</a>
     </div>
   </main>
   <Footer />

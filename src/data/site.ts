@@ -32,9 +32,12 @@ export const prices = {
   maintenancePlus: 69,
 } as const;
 
-export function waLink(text?: string) {
-  const base = `https://wa.me/${site.whatsapp}`;
-  return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+export function mailLink(subject?: string, body?: string) {
+  const params = new URLSearchParams();
+  if (subject) params.set("subject", subject);
+  if (body) params.set("body", body);
+  const query = params.toString();
+  return query ? `mailto:${site.email}?${query}` : `mailto:${site.email}`;
 }
 
 export function formatEuro(value: number) {
