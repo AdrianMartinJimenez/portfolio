@@ -8,7 +8,6 @@ const links = [
   { href: "/proyectos/", label: "Proyectos" },
   { href: "/sobre-mi/", label: "Sobre mí" },
   { href: "/experiencia/", label: "Experiencia" },
-  { href: "/contacto/", label: "Contacto" },
 ];
 ---
 
@@ -26,7 +25,9 @@ const links = [
           </a>
         ))
       }
-      <a class="btn btn-primary" href="/contacto/">Contactar</a>
+      <a class="btn btn-primary" href="/contacto/" aria-current={path === "/contacto/" ? "page" : undefined}>
+        Contactar
+      </a>
     </nav>
   </div>
 </header>

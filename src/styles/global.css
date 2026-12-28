@@ -111,6 +111,12 @@ a {
   color: var(--accent);
 }
 
+.nav a.btn-primary,
+.nav a.btn-primary:hover,
+.nav a.btn-primary[aria-current="page"] {
+  color: white;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
