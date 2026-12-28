@@ -1,0 +1,33 @@
+---
+import { site } from "../data/site";
+import { zones } from "../data/zones";
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <strong>{site.brand}</strong>
+        <p class="muted small">{site.area} · {site.phoneDisplay} · {site.email}</p>
+      </div>
+      <div class="footer-links">
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/sobre-mi/">Sobre mí</a>
+        <a href="/contacto/">Contacto</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="/diseno-web-madrid/">Madrid</a>
+      {zones.filter((zone) => zone.slug !== "diseno-web-madrid").map((zone) => (
+        <a href={`/${zone.slug}/`}>{zone.name}</a>
+      ))}
+    </div>
+    <div class="footer-links">
+      <a href="/aviso-legal/">Aviso legal</a>
+      <a href="/privacidad/">Privacidad</a>
+      <a href="/cookies/">Cookies</a>
+      <a href={site.web}>{site.web.replace("https://", "")}</a>
+    </div>
+  </div>
+</footer>

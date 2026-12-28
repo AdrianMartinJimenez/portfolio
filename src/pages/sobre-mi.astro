@@ -1,0 +1,58 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { about, skillGroups } from "../data/profile";
+import { site, yearsInInsurance } from "../data/site";
+
+const years = yearsInInsurance();
+---
+
+<Layout
+  title="Sobre mí | Adrián Martín Jiménez"
+  description="Adrián Martín Jiménez, desarrollador senior en seguros e IA documental, y creador de webs para negocios."
+  path="/sobre-mi/"
+>
+  <Header />
+  <main id="contenido" class="section">
+    <div class="wrap">
+      <p class="kicker">Conóceme</p>
+      <h1>Sobre mí</h1>
+      <p class="lead">
+        {years} años en el sector asegurador · AXA · también diseño webs y mantenimiento.
+      </p>
+      <div class="about-copy" style="margin-top:22px">
+        {about.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <p>
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        ·
+        <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        ·
+        <a href="/experiencia/">Experiencia</a>
+        ·
+        <a href="/contacto/">Contacto</a>
+      </p>
+
+      <section class="section" style="padding-bottom:0">
+        <p class="kicker">Stack técnico</p>
+        <h2>Habilidades</h2>
+        <div class="cards" style="margin-top:22px">
+          {
+            skillGroups.map((group) => (
+              <article class="card">
+                <h3>{group.category}</h3>
+                <div class="tags">
+                  {group.skills.map((skill) => (
+                    <span class="pill">{skill}</span>
+                  ))}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</Layout>

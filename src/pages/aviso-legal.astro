@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+---
+
+<Layout title="Aviso legal | Adrián Martín" description="Datos del titular de la web." path="/aviso-legal/">
+  <Header />
+  <main id="contenido" class="section">
+    <article class="wrap legal">
+      <h1>Aviso legal</h1>
+      <p>Titular: {site.legalName}</p>
+      <p>Nombre comercial: {site.brand}</p>
+      <p>Email: {site.email}</p>
+      <p>Teléfono: {site.phoneDisplay}</p>
+      <p>Ámbito: {site.area}</p>
+      {site.nif ? <p>NIF: {site.nif}</p> : <p>El NIF se facilitará en factura y a petición del cliente.</p>}
+      <h2>Uso de la web</h2>
+      <p>
+        Esta web informa sobre servicios de diseño y mantenimiento de páginas web. El analizador y la calculadora
+        ofrecen resultados orientativos.
+      </p>
+      <h2>Propiedad</h2>
+      <p>Los textos y el diseño de esta web pertenecen a su titular. Los proyectos enlazados pertenecen a sus clientes.</p>
+    </article>
+  </main>
+  <Footer />
+</Layout>

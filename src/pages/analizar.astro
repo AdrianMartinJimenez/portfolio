@@ -1,0 +1,131 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import AnalyzerForm from "../components/AnalyzerForm.astro";
+import { waLink } from "../data/site";
+---
+
+<Layout
+  title="Analizar mi web gratis | Adrián Martín"
+  description="Comprueba si tu web responde, si el certificado SSL está bien y qué mejorar para el móvil y Google."
+  path="/analizar/"
+>
+  <Header />
+  <main id="contenido" class="section">
+    <div class="wrap" style="max-width:760px">
+      <p class="kicker">Herramienta gratuita</p>
+      <h1>Analiza tu web</h1>
+      <p class="lead">Escribe el dominio. El análisis se hace desde el servidor, así también ves si la web está caída.</p>
+      <div style="margin:22px 0">
+        <AnalyzerForm compact />
+      </div>
+      <p id="estado" class="muted" hidden></p>
+      <section id="resultado" class="panel hidden" aria-live="polite"></section>
+      <p class="muted small" style="margin-top:18px">
+        El resultado es orientativo. No sustituye una auditoría completa. Si quieres que lo revise yo,
+        <a href={waLink("Hola Adrián, he analizado mi web y quiero que la revises.")}>escríbeme por WhatsApp</a>.
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  type Finding = {
+    ok: boolean;
+    title: string;
+    detail: string;
+    fix: string;
+  };
+
+  type Analysis = {
+    hostname: string;
+    finalUrl: string;
+    score: number;
+    grade: string;
+    summary: string;
+    findings: Finding[];
+  };
+
+  const form = document.querySelector("form.tool") as HTMLFormElement | null;
+  const statusEl = document.getElementById("estado");
+  const resultEl = document.getElementById("resultado");
+  const params = new URLSearchParams(location.search);
+  const initial = params.get("url");
+
+  function setStatus(text: string, show = true) {
+    if (!statusEl) return;
+    statusEl.hidden = !show;
+    statusEl.textContent = text;
+  }
+
+  function render(data: Analysis) {
+    if (!resultEl) return;
+    const fails = data.findings.filter((item) => !item.ok);
+    const items = data.findings
+      .map(
+        (item) => `
+        <div class="finding">
+          <strong class="${item.ok ? "ok" : "bad"}">${item.ok ? "Bien" : "A mejorar"} · ${item.title}</strong>
+          <div>${item.detail}</div>
+          ${item.ok ? "" : `<div class="muted small">${item.fix}</div>`}
+        </div>`,
+      )
+      .join("");
+
+    const wa = `https://wa.me/34665949443?text=${encodeURIComponent(
+      `Hola Adrián, he analizado ${data.hostname} y ha sacado ${data.score}/100. Quiero que me digas cómo dejarla bien.`,
+    )}`;
+
+    resultEl.classList.remove("hidden");
+    resultEl.innerHTML = `
+      <p class="kicker">${data.hostname}</p>
+      <div class="score" data-grade="${data.grade}">${data.score}</div>
+      <p><strong>Nota ${data.grade}</strong> · ${data.summary}</p>
+      <p class="muted small">${data.finalUrl}</p>
+      <p>${fails.length === 1 ? "1 punto a mejorar." : fails.length ? `${fails.length} puntos a mejorar.` : "No hay fallos graves en esta revisión."}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="${wa}">Quiero que lo arregles</a>
+        <a class="btn btn-ghost" href="/mantenimiento-web/">Ver mantenimiento</a>
+      </div>
+      <div class="findings">${items}</div>
+    `;
+  }
+
+  async function run(url: string) {
+    if (!resultEl) return;
+    resultEl.classList.add("hidden");
+    setStatus("Analizando la web… puede tardar unos segundos.");
+    try {
+      const response = await fetch("/api/analizar", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ url }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        setStatus(data.error || "No se ha podido analizar la web.");
+        return;
+      }
+      setStatus("", false);
+      render(data);
+    } catch {
+      setStatus("No se ha podido completar el análisis. Inténtalo de nuevo.");
+    }
+  }
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const input = form.querySelector("input[name='url']") as HTMLInputElement;
+    const url = input.value.trim();
+    history.replaceState({}, "", `/analizar/?url=${encodeURIComponent(url)}`);
+    run(url);
+  });
+
+  if (initial) {
+    const input = form?.querySelector("input[name='url']") as HTMLInputElement | null;
+    if (input) input.value = initial;
+    run(initial);
+  }
+</script>

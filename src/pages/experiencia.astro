@@ -1,0 +1,42 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { experience } from "../data/profile";
+---
+
+<Layout
+  title="Experiencia profesional | Adrián Martín Jiménez"
+  description="Trayectoria de Adrián Martín Jiménez: Capgemini y AXA, La Pecera de Ideas y Vipicul."
+  path="/experiencia/"
+>
+  <Header />
+  <main id="contenido" class="section">
+    <div class="wrap">
+      <p class="kicker">Trayectoria</p>
+      <h1>Experiencia profesional</h1>
+      <p class="lead">Del desarrollo web en startup al trabajo senior en siniestros, producción e IA.</p>
+      <div class="timeline" style="margin-top:24px">
+        {
+          experience.map((job) => (
+            <article class="card">
+              <p class="pill">{job.period}</p>
+              <h2>{job.company}</h2>
+              <p>
+                <strong>{job.role}</strong> · {job.client}
+              </p>
+              <p class="muted">{job.description}</p>
+              {job.highlight ? <p>{job.highlight}</p> : null}
+              <div class="tags">
+                {job.tags.map((tag) => (
+                  <span class="pill">{tag}</span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

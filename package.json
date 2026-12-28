@@ -1,0 +1,24 @@
+{
+  "name": "adrian-martin-webs",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "start": "node ./dist/server/entry.mjs",
+    "test": "tsx --test tests/**/*.test.ts"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.2.2",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16"
+  }
+}

@@ -1,0 +1,44 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import AnalyzerForm from "../components/AnalyzerForm.astro";
+import { zones } from "../data/zones";
+import { waLink } from "../data/site";
+
+export function getStaticPaths() {
+  return zones.map((zone) => ({
+    params: { zona: zone.slug },
+    props: { zone },
+  }));
+}
+
+const { zone } = Astro.props;
+---
+
+<Layout title={`${zone.title} | Adrián Martín`} description={zone.description} path={`/${zone.slug}/`}>
+  <Header />
+  <main id="contenido" class="section">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">{zone.name}</p>
+        <h1>{zone.title}</h1>
+        <p class="lead">{zone.intro}</p>
+        <ul>
+          {zone.points.map((point) => <li>{point}</li>)}
+        </ul>
+        <p class="muted">También trabajo con negocios de {zone.nearby.join(", ")}.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href={waLink(`Hola Adrián, tengo un negocio en ${zone.name} y quiero una web o mantenimiento.`)}>
+            Pedir presupuesto
+          </a>
+          <a class="btn btn-ghost" href="/calculadora/">Calcular precio</a>
+        </div>
+      </div>
+      <div>
+        <AnalyzerForm />
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

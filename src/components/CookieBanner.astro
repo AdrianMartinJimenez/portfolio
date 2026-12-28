@@ -1,0 +1,19 @@
+<div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+  <p>
+    Esta web usa almacenamiento local para recordar este aviso. El analizador consulta la web que indiques y no pide
+    cookies de publicidad. <a href="/cookies/" style="color:white">Más información</a>
+  </p>
+  <button class="btn btn-primary" type="button" id="cookie-ok">Entendido</button>
+</div>
+
+<script>
+  const box = document.getElementById("cookie");
+  const button = document.getElementById("cookie-ok");
+  if (box && !localStorage.getItem("am-cookies-ok")) {
+    box.classList.add("show");
+  }
+  button?.addEventListener("click", () => {
+    localStorage.setItem("am-cookies-ok", "1");
+    box?.classList.remove("show");
+  });
+</script>

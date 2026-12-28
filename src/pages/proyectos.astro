@@ -1,0 +1,48 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { projects } from "../data/projects";
+---
+
+<Layout
+  title="Proyectos | Adrián Martín Jiménez"
+  description="Webs, tiendas, herramientas y proyectos técnicos desarrollados por Adrián Martín Jiménez."
+  path="/proyectos/"
+>
+  <Header />
+  <main id="contenido" class="section">
+    <div class="wrap">
+      <p class="kicker">Trabajo real</p>
+      <h1>Proyectos</h1>
+      <p class="lead">
+        Webs publicadas, herramientas y trabajo técnico. Si quieres una parecida para tu negocio, lo vemos.
+      </p>
+      <div class="cards projects-grid" style="margin-top:24px">
+        {
+          projects.map((project) => (
+            <article class="card project-card">
+              {project.image ? (
+                <img src={project.image} alt={`Vista de ${project.title}`} loading="lazy" />
+              ) : (
+                <div class="project-placeholder">{project.kind}</div>
+              )}
+              <p class="pill">{project.kind}</p>
+              <h2>{project.title}</h2>
+              <p class="muted">{project.description}</p>
+              <p class="small muted">{project.place}</p>
+              {project.href ? (
+                <a href={project.href} target="_blank" rel="noopener noreferrer">
+                  Ver web
+                </a>
+              ) : (
+                <span class="muted small">Sin demo pública todavía</span>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

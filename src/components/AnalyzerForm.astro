@@ -1,0 +1,32 @@
+---
+interface Props {
+  action?: string;
+  compact?: boolean;
+}
+
+const { action = "/analizar/", compact = false } = Astro.props;
+---
+
+<form class="tool" action={action} method="get">
+  <label for="url">Dirección de tu web</label>
+  <div class="tool-row">
+    <input
+      id="url"
+      name="url"
+      type="text"
+      inputmode="url"
+      autocomplete="url"
+      placeholder="tunegocio.com"
+      required
+    />
+    <button class="btn btn-primary" type="submit">Analizar gratis</button>
+  </div>
+  {
+    !compact && (
+      <p class="muted small" style="margin:12px 0 0">
+        Reviso si responde, HTTPS, caducidad del certificado, velocidad de respuesta y lo básico para Google y el móvil.
+        Sin registro.
+      </p>
+    )
+  }
+</form>

@@ -1,0 +1,125 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { prices } from "../data/site";
+---
+
+<Layout
+  title="Calculadora: cuánto cuesta una página web | Adrián Martín"
+  description="Calcula un precio orientativo de tu página web y del mantenimiento. Presupuesto cerrado por WhatsApp."
+  path="/calculadora/"
+>
+  <Header />
+  <main id="contenido" class="section">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Precio orientativo</p>
+        <h1>¿Cuánto cuesta una página web?</h1>
+        <p class="lead">
+          Marca lo que necesitas. Te enseño un rango de partida, sin IVA. El presupuesto cerrado lo confirmo cuando
+          veamos textos, fotos y plazos.
+        </p>
+        <form class="panel calc" id="calc">
+          <label for="tipo">Tipo de web</label>
+          <select id="tipo" name="tipo">
+            <option value="landing">Landing o una página</option>
+            <option value="corporativa" selected>Web de negocio, varias secciones</option>
+            <option value="tienda">Tienda online</option>
+            <option value="medida">Proyecto a medida</option>
+          </select>
+
+          <div class="calc-grid" style="margin-top:14px">
+            <div>
+              <label for="secciones">Secciones o páginas</label>
+              <input id="secciones" name="secciones" type="number" min="1" max="20" value="5" />
+            </div>
+            <div>
+              <label for="mantenimiento">Mantenimiento</label>
+              <select id="mantenimiento" name="mantenimiento">
+                <option value="no">Sin mantenimiento</option>
+                <option value="basico" selected>Básico</option>
+                <option value="plus">Plus, con cambios de contenido</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="check"><input type="checkbox" id="blog" /> Blog o noticias</label>
+          <label class="check"><input type="checkbox" id="idiomas" /> Segundo idioma</label>
+          <label class="check"><input type="checkbox" id="reservas" /> Reservas o citas</label>
+        </form>
+      </div>
+      <aside class="panel">
+        <p class="kicker">Estimación</p>
+        <p class="price" id="rango">—</p>
+        <p class="muted" id="mensual"></p>
+        <p class="small muted">
+          Precios de partida: landing desde {prices.landingFrom} €, web de negocio desde {prices.corporateFrom} €,
+          tienda desde {prices.shopFrom} €. Sin IVA.
+        </p>
+        <a class="btn btn-primary" id="wa" href="/contacto/">Pedir presupuesto cerrado</a>
+      </aside>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  const bases: Record<string, [number, number]> = {
+    landing: [390, 690],
+    corporativa: [790, 1600],
+    tienda: [1490, 3200],
+    medida: [2200, 4500],
+  };
+
+  const tipo = document.getElementById("tipo") as HTMLSelectElement;
+  const secciones = document.getElementById("secciones") as HTMLInputElement;
+  const mantenimiento = document.getElementById("mantenimiento") as HTMLSelectElement;
+  const blog = document.getElementById("blog") as HTMLInputElement;
+  const idiomas = document.getElementById("idiomas") as HTMLInputElement;
+  const reservas = document.getElementById("reservas") as HTMLInputElement;
+  const rango = document.getElementById("rango");
+  const mensual = document.getElementById("mensual");
+  const wa = document.getElementById("wa") as HTMLAnchorElement;
+
+  function money(value: number) {
+    return new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(
+      value,
+    );
+  }
+
+  function update() {
+    const [minBase, maxBase] = bases[tipo.value];
+    const extraPages = Math.max(0, Number(secciones.value || 1) - (tipo.value === "landing" ? 1 : 5));
+    let min = minBase + extraPages * 80;
+    let max = maxBase + extraPages * 140;
+    if (blog.checked) {
+      min += 220;
+      max += 420;
+    }
+    if (idiomas.checked) {
+      min += 180;
+      max += 380;
+    }
+    if (reservas.checked) {
+      min += 280;
+      max += 650;
+    }
+
+    const monthly = mantenimiento.value === "plus" ? 69 : mantenimiento.value === "basico" ? 39 : 0;
+    if (rango) rango.textContent = `${money(min)} – ${money(max)}`;
+    if (mensual) {
+      mensual.textContent = monthly
+        ? `Mantenimiento: ${money(monthly)}/mes, sin IVA.`
+        : "Sin mantenimiento mensual.";
+    }
+
+    const text = `Hola Adrián, he usado la calculadora: ${tipo.options[tipo.selectedIndex].text}, ${secciones.value} secciones. Estimación ${money(min)} – ${money(max)}. Quiero presupuesto cerrado.`;
+    if (wa) wa.href = `https://wa.me/34665949443?text=${encodeURIComponent(text)}`;
+  }
+
+  ["change", "input"].forEach((eventName) => {
+    document.getElementById("calc")?.addEventListener(eventName, update);
+  });
+  update();
+</script>

@@ -1,0 +1,107 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import AnalyzerForm from "../components/AnalyzerForm.astro";
+import { formatEuro, prices, site, waLink, yearsInInsurance } from "../data/site";
+import { about } from "../data/profile";
+import { projects } from "../data/projects";
+
+const years = yearsInInsurance();
+---
+
+<Layout
+  title="Adrián Martín Jiménez | Webs, mantenimiento y desarrollo"
+  description="Hola, soy Adrián Martín Jiménez. Analiza tu web gratis, pide una página nueva o mantenimiento en Madrid, y conoce mi experiencia en desarrollo."
+  path="/"
+>
+  <Header />
+  <main id="contenido">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Hola, soy {site.name}</p>
+          <h1>Te hago la web y la dejo funcionando</h1>
+          <p class="lead">
+            {years} años en desarrollo profesional, ahora también en webs de negocio. Pega la dirección de tu página:
+            en unos segundos verás una nota clara y, si quieres, lo dejo yo.
+          </p>
+          <div class="cta-row" style="margin-top:22px">
+            <a class="btn btn-ghost" href="/calculadora/">Calcular precio de una web</a>
+            <a class="btn btn-ghost" href="/sobre-mi/">Sobre mí</a>
+            <a class="btn btn-ghost" href={waLink("Hola Adrián, quiero una web o mantenimiento.")}>Hablar por WhatsApp</a>
+          </div>
+        </div>
+        <AnalyzerForm />
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">Servicios</p>
+        <h2>Web nueva o la que ya tienes, al día</h2>
+        <div class="cards" style="margin-top:22px">
+          <article class="card">
+            <h3>Páginas web</h3>
+            <p class="muted">Landings y webs de negocio, rápidas en el móvil, con WhatsApp y textos claros.</p>
+            <p class="price">desde {formatEuro(prices.landingFrom)}</p>
+            <a href="/servicios/">Ver servicios</a>
+          </article>
+          <article class="card">
+            <h3>Mantenimiento</h3>
+            <p class="muted">Copias, SSL, actualizaciones y cambios pequeños para que la web no se quede tirada.</p>
+            <p class="price">desde {formatEuro(prices.maintenanceBasic)}/mes</p>
+            <a href="/mantenimiento-web/">Ver planes</a>
+          </article>
+          <article class="card">
+            <h3>Revisión</h3>
+            <p class="muted">Si el análisis saca fallos, te digo qué es urgente y cuánto costaría dejarlo bien.</p>
+            <a class="btn btn-primary" href="/analizar/" style="margin-top:12px">Analizar mi web</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">Sobre mí</p>
+          <h2>Desarrollador senior, también para tu negocio</h2>
+          <p class="lead">{about[0]}</p>
+          <p><a href="/experiencia/">Ver experiencia</a> · <a href="/sobre-mi/">Habilidades</a></p>
+        </div>
+        <div class="panel stats">
+          <p><strong>{years}</strong> años en el sector asegurador</p>
+          <p><strong>Capgemini / AXA</strong> consultor senior</p>
+          <p><strong>Webs publicadas</strong> tiendas, negocios y herramientas</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">Madrid y zona sur</p>
+          <h2>Diseño web cerca de tu negocio</h2>
+          <p class="lead">
+            Trabajo con negocios de Madrid, Fuenlabrada, Getafe, Leganés, Móstoles y Alcorcón. Presupuesto cerrado y
+            trato directo.
+          </p>
+          <p><a href="/diseno-web-madrid/">Diseño web en Madrid</a></p>
+        </div>
+        <div class="panel">
+          <h3>Proyectos recientes</h3>
+          <ul>
+            {projects.slice(0, 4).map((project) => (
+              <li>
+                <strong>{project.title}</strong> · {project.kind}
+              </li>
+            ))}
+          </ul>
+          <a href="/proyectos/">Ver todos los proyectos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

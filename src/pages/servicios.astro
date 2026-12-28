@@ -1,0 +1,57 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { formatEuro, prices, waLink } from "../data/site";
+---
+
+<Layout
+  title="Servicios de diseño web | Adrián Martín"
+  description="Diseño de páginas web para negocios: landing, web corporativa, tienda y publicación. Precio de partida y trato directo."
+  path="/servicios/"
+>
+  <Header />
+  <main id="contenido" class="section">
+    <div class="wrap">
+      <p class="kicker">Servicios</p>
+      <h1>Páginas web para que te escriban</h1>
+      <p class="lead">
+        Diseño, textos de estructura, adaptación al móvil, WhatsApp y publicación. Tú me cuentas el negocio; yo dejo
+        la web lista para pedir cita o presupuesto.
+      </p>
+      <div class="price-grid" style="margin-top:28px">
+        <article class="card">
+          <h2>Landing</h2>
+          <p class="muted">Una página con lo esencial: qué haces, zona, prueba de confianza y contacto.</p>
+          <p class="price">desde {formatEuro(prices.landingFrom)}</p>
+        </article>
+        <article class="card">
+          <h2>Web de negocio</h2>
+          <p class="muted">Inicio, servicios, sobre el negocio, contacto y las secciones que hagan falta.</p>
+          <p class="price">desde {formatEuro(prices.corporateFrom)}</p>
+        </article>
+        <article class="card">
+          <h2>Tienda online</h2>
+          <p class="muted">Catálogo, carrito y pagos. El alcance se cierra según productos y envíos.</p>
+          <p class="price">desde {formatEuro(prices.shopFrom)}</p>
+        </article>
+      </div>
+      <div class="panel" style="margin-top:24px">
+        <h2>Qué incluye</h2>
+        <ul>
+          <li>Diseño propio, no una plantilla con el logo encima.</li>
+          <li>Versión móvil, título y descripción para Google.</li>
+          <li>Botón de WhatsApp y datos de contacto visibles.</li>
+          <li>Aviso legal, privacidad y cookies.</li>
+          <li>Publicación y una ronda de cambios.</li>
+        </ul>
+        <p class="muted">Precios sin IVA. Dominio y hosting se pueden contratar a tu nombre.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/calculadora/">Calcular mi caso</a>
+          <a class="btn btn-ghost" href={waLink("Hola Adrián, quiero presupuesto para una web.")}>Pedir presupuesto</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

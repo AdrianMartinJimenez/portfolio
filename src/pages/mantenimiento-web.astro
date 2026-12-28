@@ -1,0 +1,54 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { formatEuro, prices, waLink } from "../data/site";
+---
+
+<Layout
+  title="Mantenimiento web mensual | Adrián Martín"
+  description="Mantenimiento de páginas web: copias de seguridad, SSL, actualizaciones y cambios. Planes mensuales sin permanencia."
+  path="/mantenimiento-web/"
+>
+  <Header />
+  <main id="contenido" class="section">
+    <div class="wrap">
+      <p class="kicker">Mantenimiento</p>
+      <h1>Que tu web no se caiga ni se quede antigua</h1>
+      <p class="lead">
+        Un certificado caducado, un formulario que deja de enviar o una copia que no existe se notan el día que hay
+        un problema. El mantenimiento es para que eso no te pille el fin de semana.
+      </p>
+      <div class="price-grid" style="margin-top:28px">
+        <article class="card">
+          <h2>Básico</h2>
+          <p class="price">{formatEuro(prices.maintenanceBasic)}/mes</p>
+          <ul>
+            <li>Copias de seguridad</li>
+            <li>Revisión de HTTPS y caducidad SSL</li>
+            <li>Actualizaciones técnicas</li>
+            <li>Soporte por WhatsApp</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Plus</h2>
+          <p class="price">{formatEuro(prices.maintenancePlus)}/mes</p>
+          <ul>
+            <li>Todo lo del plan básico</li>
+            <li>Cambios de textos, fotos y precios</li>
+            <li>Pequeñas secciones nuevas</li>
+            <li>Revisión mensual de velocidad</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Si ya tienes web</h2>
+          <p class="muted">Da igual quién la hiciera. Primero la analizo y te digo si merece mantenimiento o un arreglo.</p>
+          <a class="btn btn-primary" href="/analizar/">Analizar mi web</a>
+        </article>
+      </div>
+      <p class="muted">Precios sin IVA y sin permanencia.</p>
+      <a class="btn btn-ghost" href={waLink("Hola Adrián, quiero mantenimiento para mi web.")}>Pedir mantenimiento</a>
+    </div>
+  </main>
+  <Footer />
+</Layout>
