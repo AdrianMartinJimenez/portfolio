@@ -19,7 +19,7 @@ import { discountedPrice, prices } from "../data/site";
         <p class="lead">
           Marca lo que necesitas. Te enseño un rango de partida, sin IVA, con un 50% de descuento en proyectos nuevos.
           El presupuesto cerrado lo confirmo cuando veamos textos, fotos y plazos. El pago se realiza cuando el
-          proyecto está terminado.
+          proyecto está terminado. La web incluye 3 meses de mantenimiento Plus y 6 meses de garantía.
         </p>
         <form class="panel calc" id="calc">
           <label for="tipo">Tipo de web</label>
@@ -36,10 +36,10 @@ import { discountedPrice, prices } from "../data/site";
               <input id="secciones" name="secciones" type="number" min="1" max="20" value="5" />
             </div>
             <div>
-              <label for="mantenimiento">Mantenimiento</label>
+              <label for="mantenimiento">Después de los 3 meses incluidos</label>
               <select id="mantenimiento" name="mantenimiento">
-                <option value="no">Sin mantenimiento</option>
-                <option value="basico" selected>Básico</option>
+                <option value="no" selected>Sin mantenimiento posterior</option>
+                <option value="basico">Básico</option>
                 <option value="plus">Plus, con cambios de contenido</option>
               </select>
             </div>
@@ -59,7 +59,8 @@ import { discountedPrice, prices } from "../data/site";
         <p class="small muted">
           Precios de partida con descuento: landing desde {discountedPrice(prices.landingFrom)} €, web de negocio desde
           {discountedPrice(prices.corporateFrom)} €, tienda desde {discountedPrice(prices.shopFrom)} €. Sin IVA. El
-          mantenimiento no entra en este descuento. El pago se hace al finalizar el proyecto.
+          mantenimiento posterior no entra en este descuento. Los 3 primeros meses de Plus y los 6 de garantía van
+          incluidos. El pago se hace al finalizar el proyecto.
         </p>
         <a class="btn btn-primary" id="mail" href="/contacto/">Pedir presupuesto cerrado</a>
       </aside>
@@ -118,11 +119,14 @@ import { discountedPrice, prices } from "../data/site";
     if (rango) rango.textContent = `${money(discountedMin)} – ${money(discountedMax)}`;
     if (mensual) {
       mensual.textContent = monthly
-        ? `Mantenimiento: ${money(monthly)}/mes, sin IVA.`
-        : "Sin mantenimiento mensual.";
+        ? `Incluye 3 meses de Plus. Después: ${money(monthly)}/mes, sin IVA.`
+        : "Incluye 3 meses de mantenimiento Plus. Después: sin mantenimiento mensual.";
     }
 
-    const text = `Hola Adrián, he usado la calculadora: ${tipo.options[tipo.selectedIndex].text}, ${secciones.value} secciones. Estimación con 50% de descuento ${money(discountedMin)} – ${money(discountedMax)}. Quiero presupuesto cerrado.`;
+    const after = monthly
+      ? `Después de los 3 meses incluidos, mantenimiento ${money(monthly)}/mes.`
+      : "Después de los 3 meses incluidos, sin mantenimiento mensual.";
+    const text = `Hola Adrián, he usado la calculadora: ${tipo.options[tipo.selectedIndex].text}, ${secciones.value} secciones. Estimación con 50% de descuento ${money(discountedMin)} – ${money(discountedMax)}. ${after} Quiero presupuesto cerrado.`;
     if (mail) {
       mail.href = `mailto:adrian.martin.jimenez@gmail.com?subject=${encodeURIComponent("Presupuesto cerrado")}&body=${encodeURIComponent(text)}`;
     }

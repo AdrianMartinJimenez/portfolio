@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import IncludedCover from "../components/IncludedCover.astro";
 import { formatEuro, mailLink, prices } from "../data/site";
 ---
 
@@ -17,7 +18,8 @@ import { formatEuro, mailLink, prices } from "../data/site";
       <h1>Que tu web no se caiga ni se quede antigua</h1>
       <p class="lead">
         Un certificado caducado, un formulario que deja de enviar o una copia que no existe se notan el día que hay
-        un problema. El mantenimiento es para que eso no te pille el fin de semana.
+        un problema. El mantenimiento es para que eso no te pille el fin de semana. Si contratas una web nueva,
+        los 3 primeros meses son el plan Plus, incluidos. Eso no es lo mismo que la garantía de 6 meses.
       </p>
       <div class="price-grid" style="margin-top:28px">
         <article class="card">
@@ -48,6 +50,9 @@ import { formatEuro, mailLink, prices } from "../data/site";
       </div>
       <p class="muted">Precios sin IVA y sin permanencia.</p>
       <a class="btn btn-ghost" href={mailLink("Mantenimiento para mi web")}>Pedir mantenimiento</a>
+      <div style="margin-top:28px">
+        <IncludedCover />
+      </div>
     </div>
   </main>
   <Footer />

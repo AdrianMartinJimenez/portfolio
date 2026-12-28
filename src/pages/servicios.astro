@@ -3,13 +3,14 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import PriceOffer from "../components/PriceOffer.astro";
+import IncludedCover from "../components/IncludedCover.astro";
 import TrustNotes from "../components/TrustNotes.astro";
 import { mailLink, prices, site } from "../data/site";
 ---
 
 <Layout
   title="Servicios de diseño web | Adrián Martín"
-  description="Diseño de páginas web para negocios con un 50% de descuento en proyectos nuevos, reunión previa sin compromiso y pago cuando el proyecto está terminado."
+  description="Diseño de páginas web para negocios con un 50% de descuento en proyectos nuevos, 3 meses de mantenimiento Plus y 6 meses de garantía."
   path="/servicios/"
 >
   <Header />
@@ -20,7 +21,8 @@ import { mailLink, prices, site } from "../data/site";
       <p class="lead">
         Diseño, textos de estructura, adaptación al móvil, WhatsApp y publicación. Tú me cuentas el negocio; yo dejo
         la web lista para pedir cita o presupuesto. Antes hay una reunión sin compromiso, y el pago se hace cuando
-        el proyecto está terminado. En proyectos nuevos aplico un 50% de descuento.
+        el proyecto está terminado. En proyectos nuevos aplico un 50% de descuento. La contratación incluye 3 meses
+        de mantenimiento Plus y 6 meses de garantía.
       </p>
       <div class="price-grid" style="margin-top:28px">
         <article class="card">
@@ -47,6 +49,8 @@ import { mailLink, prices, site } from "../data/site";
           <li>Botón de WhatsApp y datos de contacto visibles.</li>
           <li>Aviso legal, privacidad y cookies.</li>
           <li>Publicación y una ronda de cambios.</li>
+          <li>3 meses de mantenimiento Plus, desde la publicación.</li>
+          <li>6 meses de garantía sobre fallos, erratas y lo que no cargue bien.</li>
         </ul>
         <p class="muted">
           Precios sin IVA, con un 50% de descuento en proyectos nuevos. Dominio y hosting se pueden contratar a tu
@@ -56,6 +60,9 @@ import { mailLink, prices, site } from "../data/site";
           <a class="btn btn-primary" href="/calculadora/">Calcular mi caso</a>
           <a class="btn btn-ghost" href={mailLink("Presupuesto para una web")}>Pedir presupuesto</a>
         </div>
+      </div>
+      <div style="margin-top:24px">
+        <IncludedCover />
       </div>
       <div class="panel" style="margin-top:24px">
         <h2>Proyectos que no son una web</h2>
