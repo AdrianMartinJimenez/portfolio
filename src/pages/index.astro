@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import AnalyzerForm from "../components/AnalyzerForm.astro";
+import TrustNotes from "../components/TrustNotes.astro";
 import { formatEuro, prices, mailLink, site, yearsInInsurance } from "../data/site";
 import { about } from "../data/profile";
 import { projects } from "../data/projects";
@@ -12,7 +13,7 @@ const years = yearsInInsurance();
 
 <Layout
   title="Adrián Martín Jiménez | Webs, mantenimiento y desarrollo"
-  description="Hola, soy Adrián Martín Jiménez. Analiza tu web gratis, pide una página nueva o mantenimiento en Madrid, y conoce mi experiencia en desarrollo."
+  description="Hola, soy Adrián Martín Jiménez. Analiza tu web sin compromiso, pide una página nueva o mantenimiento, y paga cuando el proyecto esté terminado."
   path="/"
 >
   <Header />
@@ -24,7 +25,7 @@ const years = yearsInInsurance();
           <h1>Te hago la web y la dejo funcionando</h1>
           <p class="lead">
             {years} años en desarrollo profesional, ahora también en webs de negocio. Pega la dirección de tu página:
-            en unos segundos verás una nota clara y, si quieres, lo dejo yo.
+            en unos segundos verás una nota clara. El análisis es sin compromiso.
           </p>
           <div class="cta-row" style="margin-top:22px">
             <a class="btn btn-ghost" href="/calculadora/">Calcular precio de una web</a>
@@ -56,9 +57,22 @@ const years = yearsInInsurance();
           </article>
           <article class="card">
             <h3>Revisión</h3>
-            <p class="muted">Si el análisis saca fallos, te digo qué es urgente y cuánto costaría dejarlo bien.</p>
+            <p class="muted">Análisis sin compromiso. Si salen fallos, te digo qué es urgente y cuánto costaría dejarlo bien.</p>
             <a class="btn btn-primary" href="/analizar/" style="margin-top:12px">Analizar mi web</a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">Cómo trabajo</p>
+        <h2>Sin compromiso, y el pago al final</h2>
+        <p class="lead">
+          Primero vemos el caso. Si seguimos adelante con una web, pagas cuando el proyecto está terminado.
+        </p>
+        <div style="margin-top:22px">
+          <TrustNotes />
         </div>
       </div>
     </section>

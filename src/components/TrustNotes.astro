@@ -1,0 +1,25 @@
+---
+import { mailLink, site } from "../data/site";
+---
+
+<div class="cards trust-grid">
+  <article class="card">
+    <h3>Análisis sin compromiso</h3>
+    <p class="muted">
+      Reviso tu web y te digo qué está bien y qué conviene arreglar. El análisis no te obliga a contratar nada.
+    </p>
+  </article>
+  <article class="card">
+    <h3>Pago al terminar</h3>
+    <p class="muted">
+      En un proyecto de web, el pago se realiza cuando el trabajo está finalizado por completo.
+    </p>
+  </article>
+  <article class="card">
+    <h3>Proyectos más largos</h3>
+    <p class="muted">
+      Si no es una web, se puede contratar por servicio. Primero hay una reunión sin compromiso. Escríbeme a
+      <a href={mailLink("Reunión para un proyecto")}>{site.email}</a>.
+    </p>
+  </article>
+</div>

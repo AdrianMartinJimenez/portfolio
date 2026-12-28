@@ -206,6 +206,10 @@ h2 {
   grid-template-columns: repeat(2, 1fr);
 }
 
+.trust-grid h3 {
+  font-size: 1.25rem;
+}
+
 .timeline {
   display: grid;
   gap: 16px;

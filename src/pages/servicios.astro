@@ -2,12 +2,13 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { formatEuro, mailLink, prices } from "../data/site";
+import TrustNotes from "../components/TrustNotes.astro";
+import { formatEuro, mailLink, prices, site } from "../data/site";
 ---
 
 <Layout
   title="Servicios de diseño web | Adrián Martín"
-  description="Diseño de páginas web para negocios: landing, web corporativa, tienda y publicación. Precio de partida y trato directo."
+  description="Diseño de páginas web para negocios, con reunión previa sin compromiso y pago cuando el proyecto está terminado. También proyectos más largos por servicio."
   path="/servicios/"
 >
   <Header />
@@ -17,7 +18,8 @@ import { formatEuro, mailLink, prices } from "../data/site";
       <h1>Páginas web para que te escriban</h1>
       <p class="lead">
         Diseño, textos de estructura, adaptación al móvil, WhatsApp y publicación. Tú me cuentas el negocio; yo dejo
-        la web lista para pedir cita o presupuesto.
+        la web lista para pedir cita o presupuesto. Antes hay una reunión sin compromiso, y el pago se hace cuando
+        el proyecto está terminado.
       </p>
       <div class="price-grid" style="margin-top:28px">
         <article class="card">
@@ -45,11 +47,24 @@ import { formatEuro, mailLink, prices } from "../data/site";
           <li>Aviso legal, privacidad y cookies.</li>
           <li>Publicación y una ronda de cambios.</li>
         </ul>
-        <p class="muted">Precios sin IVA. Dominio y hosting se pueden contratar a tu nombre.</p>
+        <p class="muted">Precios sin IVA. Dominio y hosting se pueden contratar a tu nombre. El pago se realiza al finalizar el proyecto.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="/calculadora/">Calcular mi caso</a>
           <a class="btn btn-ghost" href={mailLink("Presupuesto para una web")}>Pedir presupuesto</a>
         </div>
+      </div>
+      <div class="panel" style="margin-top:24px">
+        <h2>Proyectos que no son una web</h2>
+        <p class="muted">
+          También se pueden contratar servicios para proyectos más largos: desarrollo, mantenimiento de aplicaciones
+          o trabajo técnico a medida. Primero hablamos en una reunión sin compromiso y vemos el alcance.
+        </p>
+        <p>
+          Escríbeme a <a href={mailLink("Reunión para un proyecto")}>{site.email}</a>.
+        </p>
+      </div>
+      <div style="margin-top:24px">
+        <TrustNotes />
       </div>
     </div>
   </main>

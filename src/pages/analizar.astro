@@ -8,7 +8,7 @@ import { mailLink, site } from "../data/site";
 
 <Layout
   title="Analizar mi web gratis | Adrián Martín"
-  description="Comprueba si tu web responde, si el certificado SSL está bien y qué mejorar para el móvil y Google."
+  description="Analiza tu web sin compromiso: si responde, si el certificado SSL está bien y qué mejorar para el móvil y Google."
   path="/analizar/"
 >
   <Header />
@@ -16,14 +16,17 @@ import { mailLink, site } from "../data/site";
     <div class="wrap" style="max-width:760px">
       <p class="kicker">Herramienta gratuita</p>
       <h1>Analiza tu web</h1>
-      <p class="lead">Escribe el dominio. El análisis se hace desde el servidor, así también ves si la web está caída.</p>
+      <p class="lead">
+        Escribe el dominio. El análisis se hace desde el servidor, así también ves si la web está caída. Es gratis y
+        sin compromiso.
+      </p>
       <div style="margin:22px 0">
         <AnalyzerForm compact />
       </div>
       <p id="estado" class="muted" hidden></p>
       <section id="resultado" class="panel hidden" aria-live="polite"></section>
       <p class="muted small" style="margin-top:18px">
-        El resultado es orientativo. No sustituye una auditoría completa. Si quieres que lo revise yo,
+        El resultado es orientativo y sin compromiso. No sustituye una auditoría completa. Si quieres que lo revise yo,
         <a href={mailLink("Revisión de mi web")}>escríbeme por Gmail</a> o por
         <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>.
       </p>
