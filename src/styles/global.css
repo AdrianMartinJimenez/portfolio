@@ -365,6 +365,28 @@ textarea {
   font-size: 2rem;
 }
 
+.price-offer {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.price-offer .pill {
+  justify-self: start;
+  background: color-mix(in srgb, var(--accent) 14%, white);
+  color: var(--accent-dark);
+}
+
+.price-old {
+  color: var(--muted);
+  text-decoration: line-through;
+  font-size: 0.95rem;
+}
+
+.price-offer .price {
+  margin: 0;
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   padding: 36px 0 48px;

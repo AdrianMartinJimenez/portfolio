@@ -2,12 +2,12 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { prices } from "../data/site";
+import { discountedPrice, prices } from "../data/site";
 ---
 
 <Layout
   title="Calculadora: cuánto cuesta una página web | Adrián Martín"
-  description="Calcula un precio orientativo de tu página web y del mantenimiento. Presupuesto cerrado por Gmail."
+  description="Calcula un precio orientativo de tu página web, con un 50% de descuento en proyectos nuevos, y del mantenimiento."
   path="/calculadora/"
 >
   <Header />
@@ -17,8 +17,9 @@ import { prices } from "../data/site";
         <p class="kicker">Precio orientativo</p>
         <h1>¿Cuánto cuesta una página web?</h1>
         <p class="lead">
-          Marca lo que necesitas. Te enseño un rango de partida, sin IVA. El presupuesto cerrado lo confirmo cuando
-          veamos textos, fotos y plazos. El pago se realiza cuando el proyecto está terminado.
+          Marca lo que necesitas. Te enseño un rango de partida, sin IVA, con un 50% de descuento en proyectos nuevos.
+          El presupuesto cerrado lo confirmo cuando veamos textos, fotos y plazos. El pago se realiza cuando el
+          proyecto está terminado.
         </p>
         <form class="panel calc" id="calc">
           <label for="tipo">Tipo de web</label>
@@ -51,11 +52,14 @@ import { prices } from "../data/site";
       </div>
       <aside class="panel">
         <p class="kicker">Estimación</p>
+        <p class="pill">−50% proyectos nuevos</p>
+        <p class="price-old" id="rango-original">—</p>
         <p class="price" id="rango">—</p>
         <p class="muted" id="mensual"></p>
         <p class="small muted">
-          Precios de partida: landing desde {prices.landingFrom} €, web de negocio desde {prices.corporateFrom} €,
-          tienda desde {prices.shopFrom} €. Sin IVA. El pago se hace al finalizar el proyecto.
+          Precios de partida con descuento: landing desde {discountedPrice(prices.landingFrom)} €, web de negocio desde
+          {discountedPrice(prices.corporateFrom)} €, tienda desde {discountedPrice(prices.shopFrom)} €. Sin IVA. El
+          mantenimiento no entra en este descuento. El pago se hace al finalizar el proyecto.
         </p>
         <a class="btn btn-primary" id="mail" href="/contacto/">Pedir presupuesto cerrado</a>
       </aside>
@@ -79,6 +83,7 @@ import { prices } from "../data/site";
   const idiomas = document.getElementById("idiomas") as HTMLInputElement;
   const reservas = document.getElementById("reservas") as HTMLInputElement;
   const rango = document.getElementById("rango");
+  const rangoOriginal = document.getElementById("rango-original");
   const mensual = document.getElementById("mensual");
   const mail = document.getElementById("mail") as HTMLAnchorElement;
 
@@ -107,14 +112,17 @@ import { prices } from "../data/site";
     }
 
     const monthly = mantenimiento.value === "plus" ? 69 : mantenimiento.value === "basico" ? 39 : 0;
-    if (rango) rango.textContent = `${money(min)} – ${money(max)}`;
+    const discountedMin = Math.round(min * 0.5);
+    const discountedMax = Math.round(max * 0.5);
+    if (rangoOriginal) rangoOriginal.textContent = `${money(min)} – ${money(max)}`;
+    if (rango) rango.textContent = `${money(discountedMin)} – ${money(discountedMax)}`;
     if (mensual) {
       mensual.textContent = monthly
         ? `Mantenimiento: ${money(monthly)}/mes, sin IVA.`
         : "Sin mantenimiento mensual.";
     }
 
-    const text = `Hola Adrián, he usado la calculadora: ${tipo.options[tipo.selectedIndex].text}, ${secciones.value} secciones. Estimación ${money(min)} – ${money(max)}. Quiero presupuesto cerrado.`;
+    const text = `Hola Adrián, he usado la calculadora: ${tipo.options[tipo.selectedIndex].text}, ${secciones.value} secciones. Estimación con 50% de descuento ${money(discountedMin)} – ${money(discountedMax)}. Quiero presupuesto cerrado.`;
     if (mail) {
       mail.href = `mailto:adrian.martin.jimenez@gmail.com?subject=${encodeURIComponent("Presupuesto cerrado")}&body=${encodeURIComponent(text)}`;
     }

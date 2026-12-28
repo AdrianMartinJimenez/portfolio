@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import AnalyzerForm from "../components/AnalyzerForm.astro";
+import PriceOffer from "../components/PriceOffer.astro";
 import TrustNotes from "../components/TrustNotes.astro";
 import { formatEuro, prices, mailLink, site, yearsInInsurance } from "../data/site";
 import { about } from "../data/profile";
@@ -13,7 +14,7 @@ const years = yearsInInsurance();
 
 <Layout
   title="Adrián Martín Jiménez | Webs, mantenimiento y desarrollo"
-  description="Hola, soy Adrián Martín Jiménez. Analiza tu web sin compromiso, pide una página nueva o mantenimiento, y paga cuando el proyecto esté terminado."
+  description="Hola, soy Adrián Martín Jiménez. Analiza tu web sin compromiso, pide una página nueva con un 50% de descuento y paga cuando el proyecto esté terminado."
   path="/"
 >
   <Header />
@@ -25,7 +26,7 @@ const years = yearsInInsurance();
           <h1>Te hago la web y la dejo funcionando</h1>
           <p class="lead">
             {years} años en desarrollo profesional, ahora también en webs de negocio. Pega la dirección de tu página:
-            en unos segundos verás una nota clara. El análisis es sin compromiso.
+            en unos segundos verás una nota clara. El análisis es sin compromiso. En proyectos nuevos, 50% de descuento.
           </p>
           <div class="cta-row" style="margin-top:22px">
             <a class="btn btn-ghost" href="/calculadora/">Calcular precio de una web</a>
@@ -46,7 +47,7 @@ const years = yearsInInsurance();
           <article class="card">
             <h3>Páginas web</h3>
             <p class="muted">Landings y webs de negocio, rápidas en el móvil, con WhatsApp y textos claros.</p>
-            <p class="price">desde {formatEuro(prices.landingFrom)}</p>
+            <PriceOffer amount={prices.landingFrom} />
             <a href="/servicios/">Ver servicios</a>
           </article>
           <article class="card">

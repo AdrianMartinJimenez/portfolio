@@ -32,6 +32,12 @@ export const prices = {
   maintenancePlus: 69,
 } as const;
 
+export const newProjectDiscount = 0.5;
+
+export function discountedPrice(value: number) {
+  return Math.round(value * (1 - newProjectDiscount));
+}
+
 export function mailLink(subject?: string, body?: string) {
   const params = new URLSearchParams();
   if (subject) params.set("subject", subject);

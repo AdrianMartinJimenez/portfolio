@@ -1,0 +1,16 @@
+---
+import { discountedPrice, formatEuro } from "../data/site";
+
+interface Props {
+  amount: number;
+  prefix?: string;
+}
+
+const { amount, prefix = "desde" } = Astro.props;
+---
+
+<p class="price-offer">
+  <span class="pill">−50% proyectos nuevos</span>
+  <span class="price-old">{prefix} {formatEuro(amount)}</span>
+  <span class="price">{prefix} {formatEuro(discountedPrice(amount))}</span>
+</p>
